@@ -3,18 +3,20 @@ import { CarsContainer } from "./components/CarsContainer";
 
 export class GaragePage {
     private page: HTMLElement;
-    private carForm: HTMLDivElement;
-    private carsContainer: HTMLDivElement;
+    private carForm: CarForm;
+    private carsContainer: CarsContainer;
 
     constructor(){
         this.page = document.createElement('main');
-        this.carForm = new CarForm().render();
-        this.carsContainer = new CarsContainer().render();
+        this.carsContainer = new CarsContainer();
+
+        this.carForm = new CarForm(this.page, this.carsContainer);
+        this.carsContainer.setCarForm(this.carForm);
     }
 
     render(): HTMLElement{
 
-        this.page.append(this.carForm, this.carsContainer);
+        this.page.append(this.carForm.render(), this.carsContainer.Container);
 
         return this.page;
     }

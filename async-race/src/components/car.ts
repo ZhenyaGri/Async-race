@@ -1,12 +1,12 @@
 import { carImg } from "./constants";
 
 export class Car {
+    public carImage?: HTMLDivElement;
 
     constructor(
         private name: string,
         private color: string,
-        private id: number,
-        
+        private id: number,       
     ){}
 
     public getName(){
@@ -37,6 +37,23 @@ export class Car {
         container.classList.add('car-svg');
 
         container.append(svgRoot);
+        this.carImage = container;
         return container;
+    }
+
+    public async updateCarColor(colorCar: string, CarImage?: HTMLElement) {
+
+        if (!CarImage) {
+            throw new Error('Car image container not found');
+        }
+
+        const svgElement = CarImage.firstElementChild;
+        
+        if (!svgElement || svgElement.tagName !== 'svg') {
+            throw new Error('Invalid car image structure - SVG element not found');
+        }
+
+        svgElement.setAttribute('fill', colorCar);
+        return CarImage;
     }
 }

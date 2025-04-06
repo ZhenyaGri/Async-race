@@ -1,20 +1,28 @@
+import { sendRequest } from "../../../api";
+import { baseURL } from "../../../api/constants";
 import { Button } from "../../../components/button";
 import { Car } from "../../../components/car";
+import { removeOneCar } from "../../../components/constants";
+import { CarsContainer } from "./CarsContainer";
 
 export class CarView {
-    private carView: HTMLDivElement;
+    public carsContainer: CarsContainer;
+    private carView: CarView;
+    public View: HTMLDivElement;
     private carControl: HTMLDivElement;
     private buttonSelect: HTMLButtonElement;
     private buttonRemove: HTMLButtonElement;
-    private name: HTMLParagraphElement;
+    public name: HTMLParagraphElement;
     private buttonA: HTMLButtonElement;
     private buttonB: HTMLButtonElement;
-    private CarImage: HTMLElement | undefined = undefined;
-    private car: Car;
+    public CarImage: HTMLElement | undefined = undefined;
+    public car: Car;
     
 
-    constructor(car: Car) {
-        this.car = car
+    constructor(car: Car, carsContainer: CarsContainer) {
+        this.car = car;
+        this.carView = this;
+        this.carsContainer = carsContainer;
         this.carControl = document.createElement('div');
         this.carControl.classList.add('car-control');
         
@@ -25,25 +33,51 @@ export class CarView {
         this.buttonA = new Button('A').render();
         this.buttonB = new Button('B').render();
         
-        this.carView = document.createElement('div');
-        this.carView.classList.add('car-view');
+        this.View = document.createElement('div');
+        this.View.classList.add('car-view');
 
         this.loadCarImage(this.car.getColor());
+
+        this.buttonRemove.addEventListener(('click'), () => this.deleteCar());
+
+        this.buttonSelect.addEventListener('click', () => this.setFormValues());
 
         this.render();
     }
 
-    private async loadCarImage(colorCar: string) {
-        this.CarImage = await this.car.createCarElement(colorCar);
-        this.carView.append(this.CarImage)
-      }
+    public setFormValues() {
+        if (this.carsContainer.carForm){
+            this.carsContainer.carForm.formUpdate.setFormDisabled(false);
+            this.carsContainer.carForm.formUpdate.setInputs(this.car, this.carView, this.car.getName(), this.car.getColor());
+        }
 
-    render(): HTMLDivElement {
+    }
+
+    public render(): HTMLDivElement {
         this.name.textContent = this.car.getName();
     
-        this.carView.append(this.carControl);
+        this.View.append(this.carControl);
         this.carControl.append(this.buttonSelect, this.buttonRemove, this.name, this.buttonA, this.buttonB);
-        return this.carView;
+
+        return this.View;
+    }
+
+    private async loadCarImage(colorCar: string) {
+        this.CarImage = await this.car.createCarElement(colorCar);
+        this.View.append(this.CarImage);
+    }
+
+    private async deleteCar() {
+        try {
+            const idCar = this.car.getId();
+            const data = await sendRequest<object>('DELETE', `${baseURL}/garage/${idCar}`);
+            this.View.remove();
+            this.carsContainer.setCarCount(removeOneCar);
+            console.log(data);
+        } catch (error) {
+            console.error('Error deleting car:', error);
+        }
+
     }
 
 }

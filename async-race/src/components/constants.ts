@@ -4,3 +4,8 @@ export { carImg };
 export const numberCar = 1;
 
 export const colorCar = '#F54F1B';
+
+export const initialCountCars = 0;
+
+export const addOneCar = 1;
+export const removeOneCar = -1;

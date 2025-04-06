@@ -2,6 +2,7 @@
     --dark-blue: #1E223D;
     --beige: #E6D5B7;
     --carrot: #F54F1B;
+    --grey: #6e6968;
 }
 
 * {
@@ -101,3 +102,6 @@ input {
     border: solid 0.1rem;
 }
 
+input:disabled, button:disabled {
+    background-color: var(--grey);
+}
