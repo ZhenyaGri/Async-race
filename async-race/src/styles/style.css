@@ -105,3 +105,10 @@ input {
 input:disabled, button:disabled {
     background-color: var(--grey);
 }
+
+.pagination {
+    display: flex;
+    margin: 1rem 0;
+    justify-content: center;
+    gap: 1rem;
+}

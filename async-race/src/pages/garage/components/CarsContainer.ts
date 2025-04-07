@@ -30,7 +30,7 @@ export class CarsContainer {
         return this.Container;
     }
 
-    public addCarView(car: CarResponse): HTMLDivElement {
+    public createCarView(car: CarResponse): HTMLDivElement {
         const carView = new CarView(new Car(car.name, car.color, car.id), this.carsContainer).render();
         return carView;
     }
@@ -55,12 +55,9 @@ export class CarsContainer {
         this.carForm = carForm;
     }
 
-    public appendCar(carView: HTMLDivElement): void {
+    public appendCar(carView: HTMLDivElement, countCar: number = addOneCar): void {
         this.Container.append(carView);
-        this.setCarCount(addOneCar);
-
-        // Можно также обновить счетчик машин
-        //this.updateCarCount();
+        this.setCarCount(countCar);
     }
 
     private updatePage(data: Array<CarResponse>) {
@@ -68,7 +65,7 @@ export class CarsContainer {
         CarsContainer.CarCount += data.length;
         //здесь подумать, как сделать, чтобы была пагинация
         for (const car of data) {
-            const carView = this.addCarView(car);
+            const carView = this.createCarView(car);
             this.Container.append(carView);
         }
     }

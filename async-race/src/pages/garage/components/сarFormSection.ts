@@ -48,7 +48,7 @@ export class CarFormSection {
                 color : color
             });
             
-            const carView = this.carsContainer.addCarView(data); //что делать с данными
+            const carView = this.carsContainer.createCarView(data); //что делать с данными
             this.carsContainer.appendCar(carView);
 
         });
@@ -56,7 +56,7 @@ export class CarFormSection {
 
     public setFormDisabled(isDisabled: boolean) {
         this.inputNameCar.value = '';
-        this.inputColorCar.value = '#000000';
+        this.inputColorCar.value = '';
         this.inputNameCar.disabled = isDisabled;
         this.inputColorCar.disabled = isDisabled;
         this.button.disabled = isDisabled;
