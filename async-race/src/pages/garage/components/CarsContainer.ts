@@ -1,8 +1,7 @@
-import { sendRequest } from "../../../api";
-import { baseURL } from "../../../api/constants";
-import { CarResponse, Method } from "../../../api/types";
+import { CarResponse } from "../../../api/types";
 import { Car } from "../../../components/car";
-import { addOneCar, initialCountCars } from "../../../components/constants";
+import { initialCountCars } from "../../../components/constants";
+import { Pagination } from "../../../components/pagination";
 import { CarForm } from "./carForm";
 import { CarView } from "./carView";
 
@@ -10,20 +9,14 @@ export class CarsContainer {
     public carsContainer: CarsContainer;
     public Container: HTMLDivElement;
     public carForm?: CarForm;
-    private title: HTMLHeadingElement
-    private pageNumber: HTMLParagraphElement;
+    public pagination?: Pagination;
     public static CarCount: number = initialCountCars;
+
 
     constructor() {
         this.carsContainer = this;
         this.Container = document.createElement('div');
         this.Container.classList.add('cars-container');
-        this.title = document.createElement('h1');
-        this.title.textContent = 'GARAGE (1)';
-        this.pageNumber = document.createElement('p');
-        this.pageNumber.textContent = 'Page #1';
-        this.Container.append(this.title, this.pageNumber);
-        this.fetchData('GET', '/garage');
     }
 
     render(): HTMLDivElement {        
@@ -44,22 +37,18 @@ export class CarsContainer {
         
     }
 
-    
-
-    public setCarCount(countCar: number) {
-        CarsContainer.CarCount += countCar;
-        this.title.textContent = `GARAGE (${CarsContainer.CarCount})`;
-    }
-
     public setCarForm(carForm: CarForm) {
         this.carForm = carForm;
     }
 
-    public appendCar(carView: HTMLDivElement, countCar: number = addOneCar): void {
-        this.Container.append(carView);
-        this.setCarCount(countCar);
+    public setPagination(pagination: Pagination) {
+        this.pagination = pagination;
     }
 
+    public appendCar(carView: HTMLDivElement): void {
+        this.Container.append(carView);
+    }
+    /*
     private updatePage(data: Array<CarResponse>) {
         this.title.textContent = `GARAGE (${data.length})`;
         CarsContainer.CarCount += data.length;
@@ -70,17 +59,14 @@ export class CarsContainer {
         }
     }
 
-
     private async fetchData(method: Method, path?: string) {
         try {
             const data = await sendRequest<CarResponse[]>(method, baseURL+(path || ''));
             console.log(data);
-            this.updatePage(data);
+            this.updatePage(data.data);
         } catch (error) {
             console.error(error);
         }
-        
     }
-
-
+    */
 }

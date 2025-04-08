@@ -1,8 +1,9 @@
 import { sendRequest } from "../../../api";
-import { baseURL } from "../../../api/constants";
+import { baseURL, limitCars, one } from "../../../api/constants";
 import { CarResponse } from "../../../api/types";
 import { Button } from "../../../components/button";
 import { Car } from "../../../components/car";
+import { Pagination } from "../../../components/pagination";
 import { CarsContainer } from "./CarsContainer";
 import { CarView } from "./carView";
 
@@ -47,9 +48,19 @@ export class CarFormSection {
                 name: name,
                 color : color
             });
-            
-            const carView = this.carsContainer.createCarView(data); //что делать с данными
-            this.carsContainer.appendCar(carView);
+
+            // тут нужно вызвать метод открытия кнопки next, если элемент добавился не на эту странницу
+            if (this.carsContainer.pagination){
+                this.carsContainer.pagination.setDisabled(Pagination.currentPage * limitCars > CarsContainer.CarCount);
+            }
+            if (Pagination.currentPage * limitCars > CarsContainer.CarCount){
+                const carView = this.carsContainer.createCarView(data.data); //если на страннице есть место для карточки
+                this.carsContainer.appendCar(carView);
+            }
+
+            if (this.carsContainer.carForm){
+                this.carsContainer.carForm.setCarCount(CarsContainer.CarCount + one);
+            }
 
         });
     }
@@ -80,7 +91,7 @@ export class CarFormSection {
                 });
                 console.log(data);
 
-                this.carsContainer.updateCarView(data, carView);
+                this.carsContainer.updateCarView(data.data, carView);
                 this.button
             }
             catch (error) {

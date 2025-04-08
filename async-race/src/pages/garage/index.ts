@@ -15,6 +15,7 @@ export class GaragePage {
         this.carForm = new CarForm(this.page, this.carsContainer);
         this.carsContainer.setCarForm(this.carForm);
         this.pagination = new Pagination(this.carsContainer);
+        this.carsContainer.setPagination(this.pagination);
 
     }
 

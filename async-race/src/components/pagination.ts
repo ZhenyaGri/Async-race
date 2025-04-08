@@ -1,4 +1,5 @@
 import { loadPage } from "../api";
+import { one } from "../api/constants";
 import { CarsContainer } from "../pages/garage/components/CarsContainer";
 import { Button } from "./button";
 
@@ -7,7 +8,7 @@ export class Pagination {
     public container: HTMLDivElement;
     public buttonPrev: HTMLButtonElement; 
     public buttonNext: HTMLButtonElement;
-    public currentPage: number;
+    static currentPage: number;
 
     constructor(carsContainer: CarsContainer) {
         this.container = document.createElement('div');
@@ -15,7 +16,8 @@ export class Pagination {
         this.buttonPrev = new Button('PREV').render();
         this.buttonNext = new Button('NEXT').render();
         this.carsContainer = carsContainer;
-        this.currentPage = 1;
+        Pagination.currentPage = 0;
+        this.handlePageChange("next");
         this.initPagination();
     }
 
@@ -28,16 +30,24 @@ export class Pagination {
     initPagination(){
         this.buttonPrev.addEventListener('click', () => this.handlePageChange('prev'));
         this.buttonNext.addEventListener('click', () => this.handlePageChange('next'));
-        this.setDisabled(false, this.buttonPrev);
     }
 
     async handlePageChange(direction: 'prev' | 'next') {
-        const newPage = direction === 'prev' ? --this.currentPage : ++this.currentPage;
+        const newPage = direction === 'prev' ? --Pagination.currentPage : ++Pagination.currentPage;
+
+        if (this.carsContainer.carForm){
+            this.carsContainer.carForm.pageNumber.textContent = `Page #${Pagination.currentPage}`;
+        }
+        
+        this.setDisabled(Pagination.currentPage <= one, this.buttonPrev);//установка кнопки если она первая
+        
     
         try {
-            await loadPage(newPage, this.carsContainer);
-            this.currentPage = newPage;
-            console.log('Current page:', this.currentPage);
+            const isLastPage = await loadPage(newPage, this.carsContainer);
+            Pagination.currentPage = newPage;
+            this.setDisabled(isLastPage, this.buttonNext); //установка кнопки если последняя
+
+            console.log('Current page:', Pagination.currentPage);
         } catch (error) {
             console.error('Page change failed:', error);
 
@@ -45,7 +55,7 @@ export class Pagination {
 
     }
 
-    public setDisabled(isDisabled: boolean, element: HTMLButtonElement) {
+    public setDisabled(isDisabled: boolean, element: HTMLButtonElement = this.buttonNext) {
         element.disabled = isDisabled;
     }
 

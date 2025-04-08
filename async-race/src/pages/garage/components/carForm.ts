@@ -3,6 +3,7 @@ import { Button } from "../../../components/button";
 import { CarsContainer } from "./CarsContainer";
 import { createCars } from "../../../components/generateCars";
 import { CarFormSection } from "./сarFormSection";
+import { countGenerateCars } from "../../../api/constants";
 
 export class CarForm {
   private form: HTMLDivElement;
@@ -14,6 +15,8 @@ export class CarForm {
   private buttonReset: HTMLButtonElement;
   private buttonGenerate: HTMLButtonElement;
   private parent: HTMLElement;
+  public title: HTMLHeadingElement
+  public pageNumber: HTMLParagraphElement;
 
   constructor(parent: HTMLElement, carsContainer: CarsContainer) {
     this.parent = parent;
@@ -27,6 +30,12 @@ export class CarForm {
     this.buttonRace = new Button("RACE").render();
     this.buttonReset = new Button("RESET").render();
     this.buttonGenerate = new Button("GENERATE CARS").render();
+
+    this.title = document.createElement('h1');
+    this.title.textContent = 'GARAGE (1)';
+    this.pageNumber = document.createElement('p');
+    this.pageNumber.textContent = 'Page #1';
+    this.form.append(this.title, this.pageNumber);
   }
 
   render(): HTMLDivElement {
@@ -45,9 +54,18 @@ export class CarForm {
     return this.form;
   }
 
+  public setCarCount(countCar: number) {
+    CarsContainer.CarCount = countCar;
+    console.log(countCar);
+    this.title.textContent = `GARAGE (${CarsContainer.CarCount})`;
+}
+
   handleGenerateCars() {
     this.buttonGenerate.addEventListener("click", async () => {
       const cars = createCars();
+      if (this.carsContainer.carForm){
+        this.carsContainer.carForm.setCarCount(CarsContainer.CarCount + countGenerateCars);
+      }
       await uploadCars(cars, this.carsContainer);
     });
   }

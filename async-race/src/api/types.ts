@@ -11,3 +11,10 @@ export type CarCreate = {
     "name": string,
     "color": string,
 }
+
+export type PageResponse = {
+    data: CarResponse[];
+    header: {
+      "X-Total-Count": string | undefined;
+    };
+};

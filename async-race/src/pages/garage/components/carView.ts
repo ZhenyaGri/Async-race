@@ -3,6 +3,7 @@ import { baseURL } from "../../../api/constants";
 import { Button } from "../../../components/button";
 import { Car } from "../../../components/car";
 import { removeOneCar } from "../../../components/constants";
+import { Pagination } from "../../../components/pagination";
 import { CarsContainer } from "./CarsContainer";
 
 export class CarView {
@@ -72,7 +73,13 @@ export class CarView {
             const idCar = this.car.getId();
             const data = await sendRequest<object>('DELETE', `${baseURL}/garage/${idCar}`);
             this.View.remove();
-            this.carsContainer.setCarCount(removeOneCar);
+            if (this.carsContainer.carForm){
+                this.carsContainer.carForm.setCarCount(CarsContainer.CarCount + removeOneCar);
+            }
+            if (this.carsContainer.pagination){
+                Pagination.currentPage -= 1;
+                this.carsContainer.pagination.handlePageChange('next');
+            }
             console.log(data);
         } catch (error) {
             console.error('Error deleting car:', error);

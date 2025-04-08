@@ -3,6 +3,10 @@ export const baseURL = 'http://127.0.0.1:3000';
 
 export const countGenerateCars = 100;
 
+export const limitCars = 7;
+
+export const one = 1;
+
 export const brands = [
     "Toyota", "Honda", "Ford", "Chevrolet", "BMW",
     "Mercedes-Benz", "Audi", "Volkswagen", "Nissan", "Hyundai",
