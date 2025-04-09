@@ -1,6 +1,5 @@
-import { Pagination } from "../components/pagination";
 import { CarsContainer } from "../pages/garage/components/CarsContainer";
-import { baseURL, countGenerateCars, limitCars, one } from "./constants";
+import { baseURL, limitCars, one} from "./constants";
 import { CarCreate, CarResponse, Method} from "./types";
 
 export function sendRequest<T>(method: Method, URL: string, body?: CarCreate): Promise<{data: T, headers: Record<string, string>}> {
@@ -24,54 +23,28 @@ export function sendRequest<T>(method: Method, URL: string, body?: CarCreate): P
     })
 }
 
-export async function uploadCars(cars: CarCreate[], carsContainer: CarsContainer): Promise<void> {
-    for (const car of cars) {
-      try {
-        const result = await sendRequest<CarResponse>(
-          "POST",
-          `${baseURL}/garage`,
-          car
-        );
-        if (Pagination.currentPage * limitCars > CarsContainer.CarCount){
-            const carView = carsContainer.createCarView(result.data);
-            carsContainer.appendCar(carView);
-        }
-        await new Promise((r) => setTimeout(r, countGenerateCars));
-      } catch (error) {
-        console.error(`Error creating ${car.name}:`, error);
-      }
-    }
+export async function uploadCars(cars: CarCreate[], carsContainer: CarsContainer): Promise<void> { //поменять, чтобы запрос получения данных был один
+    const promises = cars.map(car => 
+        sendRequest<CarResponse>("POST", `${baseURL}/garage`, car)
+            .then(result => {
+                if (carsContainer.pagination && carsContainer.pagination.currentPage * limitCars > CarsContainer.CarCount) {
+                    const carView = carsContainer.createCarView(result.data);
+                    carsContainer.appendCar(carView);
+                } else if (carsContainer.pagination) {
+                    carsContainer.pagination.setDisabled(false);
+                }
+                if (carsContainer.carForm) {
+                    carsContainer.carForm.setCarCount(CarsContainer.CarCount + one);
+                }
+                return result;
+            })
+            .catch(error => {
+                console.error(`Error creating ${car.name}:`, error);
+                return ;
+            })
+    );
+    await Promise.all(promises);
 }
 
-export async function loadPage(newPage: number, carsContainer: CarsContainer): Promise<boolean>  {
-    try {
-        const pageResponse = await sendRequest<CarResponse[]>('GET', `${baseURL}/garage?_page=${newPage}&_limit=7`);
 
-        while (carsContainer.Container.firstChild) {
-            carsContainer.Container.firstChild.remove();
-        }
-        
-        let totalCount = 0;
-        if (pageResponse.headers['x-total-count']) {
-            totalCount = Number(pageResponse.headers['x-total-count']);
-            if (carsContainer.carForm){
-                carsContainer.carForm.setCarCount(totalCount);
-            }
-        }
-                
-        const currentPageCarsCount = pageResponse.data.length;
-        for (const car of pageResponse.data) {
-            const carView = carsContainer.createCarView(car);
-            carsContainer.appendCar(carView);
-        }
-        if (totalCount <= (newPage - one) * limitCars + currentPageCarsCount) { //isLastPage
-            return true;
-        }
-        return false;
-
-    } catch (error) {
-        console.error('Error loading page:', error);
-        throw error;
-    }
-}
 

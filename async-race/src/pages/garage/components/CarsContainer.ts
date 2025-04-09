@@ -1,6 +1,8 @@
+import { sendRequest } from "../../../api";
+import { baseURL, limitCars, one } from "../../../api/constants";
 import { CarResponse } from "../../../api/types";
 import { Car } from "../../../components/car";
-import { initialCountCars } from "../../../components/constants";
+import { initialCount } from "../../../components/constants";
 import { Pagination } from "../../../components/pagination";
 import { CarForm } from "./carForm";
 import { CarView } from "./carView";
@@ -9,8 +11,9 @@ export class CarsContainer {
     public carsContainer: CarsContainer;
     public Container: HTMLDivElement;
     public carForm?: CarForm;
+    public pageNumber?: HTMLParagraphElement;
     public pagination?: Pagination;
-    public static CarCount: number = initialCountCars;
+    public static CarCount: number = initialCount;
 
 
     constructor() {
@@ -39,6 +42,7 @@ export class CarsContainer {
 
     public setCarForm(carForm: CarForm) {
         this.carForm = carForm;
+        this.pageNumber = this.carForm.pageNumber;
     }
 
     public setPagination(pagination: Pagination) {
@@ -48,25 +52,37 @@ export class CarsContainer {
     public appendCar(carView: HTMLDivElement): void {
         this.Container.append(carView);
     }
-    /*
-    private updatePage(data: Array<CarResponse>) {
-        this.title.textContent = `GARAGE (${data.length})`;
-        CarsContainer.CarCount += data.length;
-        //здесь подумать, как сделать, чтобы была пагинация
-        for (const car of data) {
-            const carView = this.createCarView(car);
-            this.Container.append(carView);
-        }
-    }
 
-    private async fetchData(method: Method, path?: string) {
+    public async loadPage(newPage: number): Promise<boolean>  {
         try {
-            const data = await sendRequest<CarResponse[]>(method, baseURL+(path || ''));
-            console.log(data);
-            this.updatePage(data.data);
+            const pageResponse = await sendRequest<CarResponse[]>('GET', `${baseURL}/garage?_page=${newPage}&_limit=7`);
+    
+            while (this.Container.firstChild) {
+                this.Container.firstChild.remove();
+            }
+            
+            let totalCount = 0;
+            if (pageResponse.headers['x-total-count']) {
+                totalCount = Number(pageResponse.headers['x-total-count']);
+                if (this.carForm){
+                    this.carForm.setCarCount(totalCount);
+                }
+            }
+                    
+            const currentPageCarsCount = pageResponse.data.length;
+            for (const car of pageResponse.data) {
+                const carView = this.createCarView(car);
+                this.appendCar(carView);
+            }
+            if (totalCount <= (newPage - one) * limitCars + currentPageCarsCount) { //isLastPage
+                return true;
+            }
+            return false;
+    
         } catch (error) {
-            console.error(error);
+            console.error('Error loading page:', error);
+            throw error;
         }
     }
-    */
+    
 }

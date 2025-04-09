@@ -3,7 +3,6 @@ import { baseURL, limitCars, one } from "../../../api/constants";
 import { CarResponse } from "../../../api/types";
 import { Button } from "../../../components/button";
 import { Car } from "../../../components/car";
-import { Pagination } from "../../../components/pagination";
 import { CarsContainer } from "./CarsContainer";
 import { CarView } from "./carView";
 
@@ -51,11 +50,11 @@ export class CarFormSection {
 
             // тут нужно вызвать метод открытия кнопки next, если элемент добавился не на эту странницу
             if (this.carsContainer.pagination){
-                this.carsContainer.pagination.setDisabled(Pagination.currentPage * limitCars > CarsContainer.CarCount);
-            }
-            if (Pagination.currentPage * limitCars > CarsContainer.CarCount){
-                const carView = this.carsContainer.createCarView(data.data); //если на страннице есть место для карточки
-                this.carsContainer.appendCar(carView);
+                this.carsContainer.pagination.setDisabled(this.carsContainer.pagination.currentPage * limitCars > CarsContainer.CarCount);
+                if (this.carsContainer.pagination.currentPage * limitCars > CarsContainer.CarCount){
+                    const carView = this.carsContainer.createCarView(data.data); //если на страннице есть место для карточки
+                    this.carsContainer.appendCar(carView);
+                }
             }
 
             if (this.carsContainer.carForm){
@@ -67,7 +66,7 @@ export class CarFormSection {
 
     public setFormDisabled(isDisabled: boolean) {
         this.inputNameCar.value = '';
-        this.inputColorCar.value = '';
+        this.inputColorCar.value = '#000000';
         this.inputNameCar.disabled = isDisabled;
         this.inputColorCar.disabled = isDisabled;
         this.button.disabled = isDisabled;

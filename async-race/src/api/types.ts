@@ -18,3 +18,17 @@ export type PageResponse = {
       "X-Total-Count": string | undefined;
     };
 };
+
+export type WinnerResponse = {
+    "id": number,
+    "wins": number,
+    "time": number,
+}
+
+export interface Winner {
+    id: number;  
+    wins: number;
+    time: number;
+    name: string;
+    color: string;
+}

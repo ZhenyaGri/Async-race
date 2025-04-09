@@ -3,7 +3,6 @@ import { Button } from "../../../components/button";
 import { CarsContainer } from "./CarsContainer";
 import { createCars } from "../../../components/generateCars";
 import { CarFormSection } from "./сarFormSection";
-import { countGenerateCars } from "../../../api/constants";
 
 export class CarForm {
   private form: HTMLDivElement;
@@ -56,16 +55,12 @@ export class CarForm {
 
   public setCarCount(countCar: number) {
     CarsContainer.CarCount = countCar;
-    console.log(countCar);
     this.title.textContent = `GARAGE (${CarsContainer.CarCount})`;
-}
+  }
 
   handleGenerateCars() {
     this.buttonGenerate.addEventListener("click", async () => {
       const cars = createCars();
-      if (this.carsContainer.carForm){
-        this.carsContainer.carForm.setCarCount(CarsContainer.CarCount + countGenerateCars);
-      }
       await uploadCars(cars, this.carsContainer);
     });
   }

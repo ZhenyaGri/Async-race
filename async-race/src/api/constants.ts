@@ -7,6 +7,8 @@ export const limitCars = 7;
 
 export const one = 1;
 
+export const fixedTwo = 2;
+
 export const brands = [
     "Toyota", "Honda", "Ford", "Chevrolet", "BMW",
     "Mercedes-Benz", "Audi", "Volkswagen", "Nissan", "Hyundai",

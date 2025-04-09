@@ -3,7 +3,6 @@ import { baseURL } from "../../../api/constants";
 import { Button } from "../../../components/button";
 import { Car } from "../../../components/car";
 import { removeOneCar } from "../../../components/constants";
-import { Pagination } from "../../../components/pagination";
 import { CarsContainer } from "./CarsContainer";
 
 export class CarView {
@@ -18,6 +17,7 @@ export class CarView {
     private buttonB: HTMLButtonElement;
     public CarImage: HTMLElement | undefined = undefined;
     public car: Car;
+    
     
 
     constructor(car: Car, carsContainer: CarsContainer) {
@@ -77,7 +77,7 @@ export class CarView {
                 this.carsContainer.carForm.setCarCount(CarsContainer.CarCount + removeOneCar);
             }
             if (this.carsContainer.pagination){
-                Pagination.currentPage -= 1;
+                this.carsContainer.pagination.currentPage -= 1;
                 this.carsContainer.pagination.handlePageChange('next');
             }
             console.log(data);
