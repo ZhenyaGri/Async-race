@@ -7,11 +7,17 @@ export function sendRequest<T>(method: Method, URL: string, body?: CarCreate): P
     return fetch(URL, {
         method: method,
         headers: headers,
-        body : body ? JSON.stringify(body): undefined,
+        body: body ? JSON.stringify(body): undefined,
     }).then(async response => {
         if (!response.ok) {
-            const error = await response.json();
-            throw new Error(JSON.stringify(error));
+            let errorText: string;
+            try {
+                const errorJson = await response.json();
+                errorText = JSON.stringify(errorJson);
+            } catch {
+                errorText = await response.text();
+            }
+            throw new Error(errorText);
         }        
         const data: T = await response.json();
         const headersObject: Record<string, string> = {};
@@ -23,7 +29,7 @@ export function sendRequest<T>(method: Method, URL: string, body?: CarCreate): P
     })
 }
 
-export async function uploadCars(cars: CarCreate[], carsContainer: CarsContainer): Promise<void> { //поменять, чтобы запрос получения данных был один
+export async function uploadCars(cars: CarCreate[], carsContainer: CarsContainer): Promise<void> {
     const promises = cars.map(car => 
         sendRequest<CarResponse>("POST", `${baseURL}/garage`, car)
             .then(result => {

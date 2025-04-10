@@ -2,8 +2,8 @@ import { one } from "../api/constants";
 import { Button } from "./button";
 
 export interface IPageContainer {
-    loadPage(page: number): Promise<boolean>; // Метод для обновления контента
-    pageNumber?: HTMLElement; // Опциональное свойство, если есть у всех контейнеров
+    loadPage(page: number): Promise<boolean>;
+    pageNumber?: HTMLElement;
 }
 
 export class Pagination {
@@ -43,13 +43,13 @@ export class Pagination {
             this.contentContainer.pageNumber.textContent = `Page #${this.currentPage}`;
         }
         
-        this.setDisabled(this.currentPage <= one, this.buttonPrev);//установка кнопки если она первая
+        this.setDisabled(this.currentPage <= one, this.buttonPrev);
         
     
         try {
             const isLastPage = await this.contentContainer.loadPage(newPage);
             this.currentPage = newPage;
-            this.setDisabled(isLastPage, this.buttonNext); //установка кнопки если последняя
+            this.setDisabled(isLastPage, this.buttonNext);
 
             console.log('Current page:', this.currentPage);
         } catch (error) {

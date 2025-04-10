@@ -74,7 +74,7 @@ export class CarsContainer {
                 const carView = this.createCarView(car);
                 this.appendCar(carView);
             }
-            if (totalCount <= (newPage - one) * limitCars + currentPageCarsCount) { //isLastPage
+            if (totalCount <= (newPage - one) * limitCars + currentPageCarsCount) {
                 return true;
             }
             return false;

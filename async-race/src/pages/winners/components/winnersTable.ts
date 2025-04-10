@@ -70,37 +70,15 @@ export class WinnersTable {
     public setPagination(pagination: Pagination) {
         this.pagination = pagination;
     }
-    /*
-    public createCarView(car: CarResponse): HTMLDivElement {
-        const carView = new CarView(new Car(car.name, car.color, car.id), this.carsContainer).render();
-        return carView;
-    }
     
-    public async updateCarView(car: CarResponse, carView: CarView) {
-        carView.name.textContent = car.name;
-        carView.CarImage = await carView.car.updateCarColor(car.color, carView.CarImage);
-        if (carView.CarImage) {
-             carView.View.append(carView.CarImage);
-        }
-            
-    }
-    
-    public setCarForm(carForm: CarForm) {
-        this.carForm = carForm;
-        this.pageNumber = this.carForm.pageNumber;
-    }
-    
-    public appendCar(carView: HTMLDivElement): void {
-        this.Container.append(carView);
-    }
-    */
     public async loadPage(newPage: number): Promise<boolean>  {
             try {
-                const pageResponse = await sendRequest<WinnerResponse[]>('GET', `${baseURL}/winners?_page=${newPage}&_limit=7`);
+                const pageResponse = await sendRequest<WinnerResponse[]>('GET', `${baseURL}/winners?_page=${newPage}&_limit=10`);
         
                 while (this.Container.firstChild) {
                     this.Container.firstChild.remove();
                 }
+                 
                 
                 let totalCount = 0;
                 
@@ -119,7 +97,7 @@ export class WinnersTable {
                     }
                     this.addRow(winner);
                 }
-                if (totalCount <= (newPage - one) * limitCars + currentPageCarsCount) { //isLastPage
+                if (totalCount <= (newPage - one) * limitCars + currentPageCarsCount) {
                     return true;
                 }
                 return false;

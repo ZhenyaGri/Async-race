@@ -3,6 +3,8 @@ export const baseURL = 'http://127.0.0.1:3000';
 
 export const countGenerateCars = 100;
 
+export const translationPerSecond = 1000;
+
 export const limitCars = 7;
 
 export const one = 1;

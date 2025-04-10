@@ -27,7 +27,7 @@ class App {
             this.changePage(this.header.buttonWinners, this.header.buttonGarage);
             if (this.winnersPage.winnersTable.pagination){
                 this.winnersPage.winnersTable.pagination.currentPage -= 1;
-                this.winnersPage.winnersTable.pagination.handlePageChange('prev');
+                this.winnersPage.winnersTable.pagination.handlePageChange('next'); //исправила на следующую странницу, может неверно
 
             }
         });

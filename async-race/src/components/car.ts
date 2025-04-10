@@ -1,13 +1,23 @@
 import { carImg } from "./constants";
 
 export class Car {
-    public carImage?: HTMLDivElement;
+    public carImage: HTMLDivElement;
+    public svgContainer: HTMLDivElement;
 
     constructor(
         private name: string,
         private color: string,
         private id: number,       
-    ){}
+    ){
+        
+        this.svgContainer = document.createElement('div');
+        this.svgContainer.classList.add('container-car-svg');
+        const container = document.createElement('div');
+        container.classList.add('car-svg');
+        this.svgContainer.append(container);
+
+        this.carImage = container;
+    }
 
     public getName(){
         return this.name;
@@ -31,29 +41,24 @@ export class Car {
         const svgDocument = parser.parseFromString(svgText, "image/svg+xml");
         const svgRoot = svgDocument.documentElement;
         svgRoot.setAttribute('fill', colorCar);
-    
-    
-        const container = document.createElement('div');
-        container.classList.add('car-svg');
-
-        container.append(svgRoot);
-        this.carImage = container;
-        return container;
+        
+        this.carImage.append(svgRoot);
+        return this.svgContainer;
     }
 
-    public async updateCarColor(colorCar: string, CarImage?: HTMLElement) {
+    public async updateCarColor(colorCar: string, CarContainer?: HTMLElement) {
 
-        if (!CarImage) {
+        if (!CarContainer) {
             throw new Error('Car image container not found');
         }
 
-        const svgElement = CarImage.firstElementChild;
+        const svgElement = CarContainer.firstElementChild?.firstElementChild;
         
         if (!svgElement || svgElement.tagName !== 'svg') {
             throw new Error('Invalid car image structure - SVG element not found');
         }
 
         svgElement.setAttribute('fill', colorCar);
-        return CarImage;
+        return CarContainer;
     }
 }

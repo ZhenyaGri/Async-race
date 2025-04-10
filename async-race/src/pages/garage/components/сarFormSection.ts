@@ -48,11 +48,10 @@ export class CarFormSection {
                 color : color
             });
 
-            // тут нужно вызвать метод открытия кнопки next, если элемент добавился не на эту странницу
             if (this.carsContainer.pagination){
                 this.carsContainer.pagination.setDisabled(this.carsContainer.pagination.currentPage * limitCars > CarsContainer.CarCount);
                 if (this.carsContainer.pagination.currentPage * limitCars > CarsContainer.CarCount){
-                    const carView = this.carsContainer.createCarView(data.data); //если на страннице есть место для карточки
+                    const carView = this.carsContainer.createCarView(data.data);
                     this.carsContainer.appendCar(carView);
                 }
             }
