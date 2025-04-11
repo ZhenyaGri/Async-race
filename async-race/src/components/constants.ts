@@ -1,4 +1,4 @@
-const carImg = new URL("../images/car.svg", import.meta.url).href;
+const carImg = new URL('../images/car.svg', import.meta.url).href;
 export { carImg };
 
 export const numberCar = 1;

@@ -10,8 +10,8 @@ const config = {
   output: {
     filename: "bundle.js",
     path: path.resolve(__dirname, "dist"),
-    publicPath: "/zhenyagri-JSFE2024Q4/async-race/",
-    //publicPath: "/",
+    //publicPath: "/zhenyagri-JSFE2024Q4/async-race/",
+    publicPath: "/",
     clean: true,
   },
   devServer: {
