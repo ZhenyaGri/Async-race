@@ -24,7 +24,7 @@ export type WinnerResponse = {
   time: number;
 };
 
-export interface Winner {
+export type Winner = {
   id: number;
   wins: number;
   time: number;

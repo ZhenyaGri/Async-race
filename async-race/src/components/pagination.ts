@@ -1,7 +1,7 @@
 import { one } from '../api/constants';
 import { Button } from './button';
 
-export interface IPageContainer {
+export type IPageContainer = {
   loadPage(page: number): Promise<boolean>;
   pageNumber?: HTMLElement;
 }
